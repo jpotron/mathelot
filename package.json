@@ -1,0 +1,1 @@
+{ "name": "mathelot", "private": true, "type": "module", "scripts": { "test": "node outils/verifier.mjs 150 && node outils/simulation.mjs" } }

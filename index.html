@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mathelot – L’archipel des maths</title>
+<meta name="description" content="Un jeu pour progresser en maths du CE1 à la 6e : des questions toujours nouvelles, qui s’adaptent à l’enfant.">
+<meta name="theme-color" content="#a9dcd6"><meta name="color-scheme" content="light only">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Mathelot">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icones/icone-192.png"><link rel="apple-touch-icon" href="icones/icone-192.png">
+<link rel="stylesheet" href="style.css"></head>
+<body><main id="app"></main><div id="couche"></div><div id="annonce" class="cache" aria-live="polite"></div>
+<noscript>Ce jeu a besoin de JavaScript.</noscript>
+<script type="module" src="js/jeu.js"></script>
+<script>
+// Si le jeu n'a pas démarré, dire quoi faire au lieu de laisser une page vide.
+addEventListener('load', function () { setTimeout(function () {
+  var a = document.getElementById('app'); if (a.childElementCount) return;
+  a.innerHTML = '<section class="panneau centre"><h1>Mathelot</h1><p>' + (location.protocol === 'file:' ? 'Ce fichier ne s’ouvre pas directement. Sur le PC, double-clique sur « Jouer sur PC ».' : 'Le jeu ne s’est pas chargé. Vérifie la connexion, puis recharge la page.') + '</p></section>';
+}, 1500); });
+</script></body></html>
