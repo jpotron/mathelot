@@ -1,3 +1,5 @@
 node_modules/
 *_conflict_*
 *.apk
+android/construction/
+*.jks

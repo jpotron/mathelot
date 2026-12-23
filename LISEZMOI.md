@@ -2,7 +2,7 @@
 
 Jeu pour téléphone : l’enfant choisit sa classe (CE1, CE2, CM1, CM2, 6e) et voyage d’île en île avec Pi le poulpe en répondant à des questions de maths.
 
-**Jouer : https://jpotron.github.io/mathelot/**
+**Jouer : https://jpotron.github.io/mathelot/** · **Application Android : https://github.com/jpotron/mathelot/releases/latest**
 
 Sur le PC, sans connexion : double-cliquer sur `Jouer sur PC.cmd`.
 
@@ -27,6 +27,12 @@ Sur le PC, sans connexion : double-cliquer sur `Jouer sur PC.cmd`.
 - `http://localhost:8790/outils/galerie.html?d=formes&sol=1` : tous les modèles d’une île en images, avec leurs réponses.
 - `outils/robot.js` : joue tout seul dans la page (mode d’emploi en tête du fichier).
 - **À chaque mise à jour publiée**, changer `JEU` dans `sw.js` ; un nouveau fichier doit être ajouté à sa liste.
+
+## Application Android
+
+`android/fabriquer.sh` (Git Bash) fabrique `Mathelot.apk` sur le PC en quelques secondes. L’application affiche le jeu en ligne, donc toujours à jour ; sans réseau, elle utilise la copie qu’elle contient, à la même adresse et avec la même progression. On ne la refabrique que si `android/` change (augmenter `V` dans le script), ou de temps en temps pour rafraichir la copie. La clé de signature est dans `E:\JM\Outils\Android\cle` : à sauvegarder, jamais dans le dépôt.
+
+Mettre l’APK en ligne : `gh release create v1.2 Mathelot.apk --title "Mathelot 1.2"`. Le QR code reste valable : il mène toujours à la dernière version.
 
 ## Programmes suivis
 

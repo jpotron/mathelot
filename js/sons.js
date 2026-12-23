@@ -21,9 +21,11 @@ const SONS = {
 export const son = nom => { if (!etat.son) return; try { ctx = ctx || new (window.AudioContext || window.webkitAudioContext)(); if (ctx.state === 'suspended') ctx.resume(); SONS[nom](); } catch { /* pas de son sur cet appareil */ } };
 export const vibrer = ms => { try { if (etat.son && navigator.vibrate && (!navigator.userActivation || navigator.userActivation.hasBeenActive)) navigator.vibrate(ms); } catch { /* sans vibreur */ } };
 
+// Dans l'application Android, la voix passe par le téléphone : ce mode n'a pas de speechSynthesis.
+const pont = window.MathelotAndroid || null;
 let voix = null; const synth = typeof speechSynthesis === 'undefined' ? null : speechSynthesis;
 const choisir = () => { const l = synth.getVoices().filter(v => /^fr/i.test(v.lang)); voix = l.find(v => /fr[-_]FR/i.test(v.lang) && v.localService) || l.find(v => /fr[-_]FR/i.test(v.lang)) || l[0] || null; };
 if (synth) { choisir(); synth.addEventListener?.('voiceschanged', choisir); }
-export const peutLire = () => !!synth;
-export const taire = () => { try { synth && synth.cancel(); } catch { /* rien à arrêter */ } };
-export const dire = t => { if (!synth) return; taire(); const u = new SpeechSynthesisUtterance(parole(t)); u.lang = 'fr-FR'; if (voix) u.voice = voix; u.rate = .92; synth.speak(u); };
+export const peutLire = () => !!(pont || synth);
+export const taire = () => { try { if (pont) pont.taire(); else synth && synth.cancel(); } catch { /* rien à arrêter */ } };
+export const dire = t => { if (pont) { pont.dire(parole(t), .92); return; } if (!synth) return; taire(); const u = new SpeechSynthesisUtterance(parole(t)); u.lang = 'fr-FR'; if (voix) u.voice = voix; u.rate = .92; synth.speak(u); };
