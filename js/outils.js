@@ -79,8 +79,8 @@ export const html = t => echappe(colle(String(t)))
   .replace(/□/g, '<span class="trou">?</span>').replace(/\n/g, '<br>');
 const UNITES = [['km²', 'kilomètres carrés'], ['cm²', 'centimètres carrés'], ['dm²', 'décimètres carrés'], ['m²', 'mètres carrés'], ['cm³', 'centimètres cubes'], ['km', 'kilomètres'], ['hm', 'hectomètres'], ['dam', 'décamètres'], ['dm', 'décimètres'], ['cm', 'centimètres'], ['mm', 'millimètres'], ['kg', 'kilogrammes'], ['mg', 'milligrammes'], ['hL', 'hectolitres'], ['dL', 'décilitres'], ['cL', 'centilitres'], ['mL', 'millilitres'], ['min', 'minutes'], ['h', 'heures'], ['m', 'mètres'], ['g', 'grammes'], ['L', 'litres'], ['t', 'tonnes'], ['s', 'secondes']];
 export const parole = t => {
-  let s = String(t).replace(/\u202f/g, '').replace(/⟦(\d+)\/(\d+)⟧/g, (_, a, b) => ` ${a} ${+b <= 20 || +b === 100 || +b === 1000 ? nomFraction(+b, +a) : 'sur ' + b} `).replace(/⟦([^/⟧]*)\/([^⟧]*)⟧/g, ' $1 sur $2 ').replace(/□/g, ' combien ');
-  s = s.replace(/×/g, ' fois ').replace(/÷/g, ' divisé par ').replace(/−/g, ' moins ').replace(/\+/g, ' plus ').replace(/=/g, ' égale ').replace(/€/g, 'euros').replace(/%/g, 'pour cent');
-  for (const [u, m] of UNITES) s = s.replace(new RegExp(`(\\d) ${u}(?![\\wéèà²³])`, 'g'), `$1 ${m}`);
-  return s.replace(/\n/g, '. ').replace(/\s+/g, ' ').trim();
+  let s = String(t).replace(/\u202f/g, '').replace(/⟦(\d+)\/(\d+)⟧/g, (_, a, b) => ` ${a} ${+b <= 20 || +b === 100 || +b === 1000 ? nomFraction(+b, +a) : 'sur ' + b} `).replace(/⟦([^/⟧]*)\/([^⟧]*)⟧/g, ' $1 sur $2 ').replace(/□/g, /signe/i.test(t) ? ' … ' : ' combien ');
+  s = s.replace(/×/g, ' fois ').replace(/÷/g, ' divisé par ').replace(/−/g, ' moins ').replace(/\+/g, ' plus ').replace(/=/g, ' égale ').replace(/</g, ' plus petit que ').replace(/>/g, ' plus grand que ').replace(/€/g, 'euros').replace(/%/g, 'pour cent');
+  for (const [u, m] of UNITES) s = s.replace(new RegExp(`(\\d|combien) +${u}(?![\\wéèà²³])`, 'g'), `$1 ${m}`);
+  return s.replace(/([.?!:;,…]?)[ \u00a0]*\n/g, (_, p) => (p || '.') + ' ').replace(/\s+/g, ' ').trim();
 };

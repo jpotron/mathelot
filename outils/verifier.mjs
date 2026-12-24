@@ -1,5 +1,5 @@
 // Vérifie toutes les questions : node outils/verifier.mjs [essais] [domaine] — ajouter « lire » pour en imprimer.
-import { RECETTES, fabriquer, DOMAINES } from '../js/moteur.js';
+import { RECETTES, fabriquer, DOMAINES, PALIER_MIN, PALIER_MAX } from '../js/moteur.js';
 import { corrige, juste, reponse, lire } from '../js/base.js';
 import { semer, parole, html } from '../js/outils.js';
 import { spawn } from 'node:child_process'; import { availableParallelism } from 'node:os';
@@ -19,7 +19,8 @@ const val = t => {
   const x = plus(); if (i < e.length) throw 0; return x;
 };
 const proche = (a, b) => Math.abs(a - b) < 1e-6 * Math.max(1, Math.abs(a)); let total = 0, calculs = 0; const varie = {};
-for (const r of RECETTES.filter(r => !dom || r.dom === dom)) for (let L = r.min; L <= r.max; L++) {
+const LMAX = +(process.env.LMAX ?? PALIER_MAX);                      // LMAX=-1 : seulement le CP
+for (const r of RECETTES.filter(r => !dom || r.dom === dom)) for (let L = r.min; L <= Math.min(r.max, LMAX); L++) {
   const vus = new Set();
   for (let k = 0; k < N; k++) {
     let q; try { q = fabriquer(r, L); } catch (e) { dire(r.id, 'ERREUR ' + e.message, { L }); continue; } total++; vus.add(q.id);
@@ -45,6 +46,6 @@ for (const r of RECETTES.filter(r => !dom || r.dom === dom)) for (let L = r.min;
   }
   varie[`${r.dom} ${L}`] = (varie[`${r.dom} ${L}`] || 0) + vus.size;
 }
-if (!voir) { console.log(`${RECETTES.length} modèles, ${total} questions fabriquées, ${calculs} calculs recontrôlés.`); console.log(dom.padEnd(10), Array.from({ length: 15 }, (_, L) => String(varie[`${dom} ${L}`] || 0).padStart(6)).join('')); }
+if (!voir) { console.log(`${RECETTES.length} modèles, ${total} questions fabriquées, ${calculs} calculs recontrôlés.`); console.log(dom.padEnd(10), Array.from({ length: PALIER_MAX - PALIER_MIN + 1 }, (_, i) => String(varie[`${dom} ${i + PALIER_MIN}`] || 0).padStart(6)).join('')); }
 for (const [k, [n, q]] of pb) console.log(`✗ ${k} (${n}×)\n    L${q.L} ${q.t || ''} → ${JSON.stringify(q.choix && !q.images ? [q.choix, q.bon] : q.champs || q.items || q.res || q.montant || q.sol || q.paires || '')} § ${q.expl || ''}`);
 console.log(pb.size ? `${pb.size} problèmes` : 'Aucun problème.'); process.exitCode = pb.size ? 1 : 0;

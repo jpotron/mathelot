@@ -1,14 +1,17 @@
 // Les domaines, le registre des modèles de questions et les différentes façons de répondre.
 import { melange, uniques, net, fmt, fix, pick, ri, html } from './outils.js';
 
-export const CLASSES = ['CE1', 'CE2', 'CM1', 'CM2', '6e'];
-// Un palier L va de 0 à 14 : trois paliers par classe (0-2 CE1, 3-5 CE2, 6-8 CM1, 9-11 CM2, 12-14 6e).
+// Les classes sont numérotées à partir du CE1 (0) : le CP, ajouté ensuite, porte le numéro -1. Les sauvegardes d'avant restent donc valables.
+export const CLASSES = ['CP', 'CE1', 'CE2', 'CM1', 'CM2', '6e'], CP = -1;
+export const nomClasse = c => CLASSES[c - CP];
+// Un palier L va de -3 à 14 : trois paliers par classe (-3 à -1 CP, 0-2 CE1, 3-5 CE2, 6-8 CM1, 9-11 CM2, 12-14 6e).
+export const PALIER_MIN = -3, PALIER_MAX = 14;
 export const DOMAINES = [
   { id: 'nombres', nom: 'Les nombres', ile: 'Île des Nombres' },
   { id: 'calcul', nom: 'Le calcul mental', ile: 'Phare Éclair' },
-  { id: 'poses', nom: 'Les opérations posées', ile: 'Chantier naval' },
-  { id: 'fractions', nom: 'Les fractions', ile: 'Îlots du Partage' },
-  { id: 'tresor', nom: 'Monnaie et décimaux', ile: 'Île au Trésor' },
+  { id: 'poses', nom: 'Les opérations posées', cp: 'Additions et soustractions', ile: 'Chantier naval' },
+  { id: 'fractions', nom: 'Partages et fractions', cp: 'Doubles, moitiés, partages', ile: 'Îlots du Partage' },
+  { id: 'tresor', nom: 'Monnaie et décimaux', cp: 'La monnaie', ile: 'Île au Trésor' },
   { id: 'mesures', nom: 'Grandeurs et mesures', ile: 'Baie des Mesures' },
   { id: 'formes', nom: 'La géométrie', ile: 'Récif des Formes' },
   { id: 'problemes', nom: 'Les problèmes', ile: 'Grotte aux Énigmes' },
@@ -18,7 +21,7 @@ export const RECETTES = [];
 // Un modèle de question : identifiant, domaine, paliers couverts, notion (pour les parents), fabrique.
 export const R = (id, dom, min, max, notion, fait) => RECETTES.push({ id, dom, min, max, notion, fait });
 export const c = L => Math.floor(L / 3);
-export const s = L => L % 3;
+export const s = L => (L % 3 + 3) % 3;
 
 // ---- Façons de répondre ----
 export const qcm = (t, bon, faux, o = {}) => {
